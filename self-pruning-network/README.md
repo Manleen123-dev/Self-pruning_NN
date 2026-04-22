@@ -128,7 +128,8 @@ Based on the standalone training runs on CIFAR-10, the following table summarize
 
 Below is the logarithmic distribution of the gate values. In a highly sparse (or collapsed) network, the unnormalized L1 penalty drives the gates entirely to zero, resulting in a massive spike at the pruning threshold.
 
-!Gate Distribution Plot
+<img width="1200" height="750" alt="image" src="https://github.com/user-attachments/assets/aada9dab-9d10-471b-9a30-abced456aa66" />
+
 
 ## Directory Guide
 
