@@ -205,10 +205,10 @@ def plot_gate_distribution(
     save_path.parent.mkdir(parents=True, exist_ok=True)
 
     fig, ax = plt.subplots(figsize=(8, 5))
-    ax.hist(all_gates, bins=100, color="steelblue", edgecolor="none", alpha=0.8)
+    ax.hist(all_gates, bins=50, range=(0.0, 1.0), color="steelblue", edgecolor="none", alpha=0.8, log=True)
     ax.set_title(f"Gate Value Distribution (lambda = {lambda_val:.1e})", fontsize=14)
     ax.set_xlabel("Gate Value (sigmoid output)", fontsize=12)
-    ax.set_ylabel("Count", fontsize=12)
+    ax.set_ylabel("Count (Log Scale)", fontsize=12)
     ax.axvline(
         x=DEFAULT_PRUNING_THRESHOLD,
         color="red",

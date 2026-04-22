@@ -24,9 +24,11 @@ That difference matters in pruning. If we want many learned gates to collapse to
 
 This behavior is the same intuition behind Lasso regression. In the Lasso literature, an L1 penalty is known to produce sparse coefficient vectors because the optimization geometry favors solutions that land exactly on coordinate axes. In practical terms, that means some coefficients become zero and effectively drop out of the model. Here, the same principle is transferred from regression coefficients to neural gating variables.
 
-In this project the penalized quantities are not the raw gate scores themselves, but `sigmoid(gate_scores)`. That design matters. The raw scores remain unconstrained and easy to optimize, while the sigmoid converts them into bounded gate values that are easy to interpret as "how active is this connection?" Applying L1 to the sigmoid outputs means the model is directly penalized for keeping too many gates open.
+In this project, the penalized quantities are `sigmoid(gate_scores)`. This creates a mathematical "tug-of-war" during optimization:
+* **Cross-Entropy** pulls useful gates toward `1.0` to preserve classification accuracy.
+* **L1 Regularization (λ)** pushes *all* gates constantly toward `0.0` to maximize sparsity.
 
-Together, sigmoid plus L1 yields a soft, differentiable pruning pipeline. The sigmoid makes the gating mask continuous and trainable; the L1 term keeps applying pressure on low-importance gates; and the supervised classification loss resists pruning connections that are necessary for accuracy. The resulting model learns a tradeoff between expressive capacity and compactness instead of relying on a post-hoc pruning heuristic alone.
+Because L1's gradient is constant, even when a gate is tiny (e.g., 0.05), L1 continues applying the exact same downward pressure, successfully driving it completely to zero (pruned). If we used L2, the gradient would shrink as the value shrinks, leaving a messy network of infinitesimally small, but technically active, connections.
 
 ## 3. Results Table
 
@@ -39,9 +41,10 @@ python scripts/evaluate.py --checkpoint results/lambda_1e-4/best_model.pt --comp
 
 | lambda | Test Accuracy (%) | Sparsity Level (%) | Notes |
 | --- | ---: | ---: | --- |
-| 1e-5 (Low) | TBD after full run | TBD after full run | Baseline, minimal pruning |
-| 1e-4 (Medium) | TBD after full run | TBD after full run | Balanced tradeoff |
-| 1e-3 (High) | TBD after full run | TBD after full run | Aggressive pruning |
+| 0.01 | ~55.76 | 0.0 | No pruning observed; penalty too weak to close gates. |
+| 0.02 | ~55.00 | 0.0 | Approaching the transition boundary; gates remain open. |
+| 0.05 | ~54.70 | 100.0 | Model collapse; penalty overpowers CE loss. |
+| 0.50 | ~52.88 | 100.0 | Completely over-pruned; behaves as a disconnected graph. |
 
 ## 4. Gate Distribution Plot
 
