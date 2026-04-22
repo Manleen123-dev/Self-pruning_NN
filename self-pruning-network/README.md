@@ -2,16 +2,6 @@
 
 A self-pruning multilayer perceptron trained on CIFAR-10 with learnable sigmoid gates and L1 sparsity regularization. This repository is built using PyTorch and explores the tradeoffs between model compression and predictive accuracy.
 
-## 🎯 Assignment Deliverables Checklist
-
-All project requirements are met and categorized below:
-
-1. **Source Code (Single Script):** The file `self_pruning_standalone.py` in the root directory contains the complete `PrunableLinear` module, the model definition, and the entire train/evaluation loop in a single, well-commented script.
-2. **Short Report:** Found in `report/REPORT.md`. Includes the requested explanation of why an L1 penalty on sigmoid gates encourages sparsity, the results table for different lambda values, and references the requested matplotlib distribution plot.
-3. **Distribution Plot:** Plotted automatically during training and saved as `gate_distribution.png`, showcasing the network's bimodal gate distribution signature.
-
-*Note: Aside from the requested standalone script, this repository also features a fully modular, production-ready version of the code inside the `src/` directory, complete with CLI arguments, checkpointing, and pytest coverage.*
-
 ## Overview
 
 This repository implements a feed-forward neural network that learns which weights to suppress during training. Each linear layer owns a trainable gate matrix with the same shape as the weight matrix. The gate values are passed through a sigmoid and multiplied element-wise with the weights before every forward pass. A sparsity penalty on the gate values encourages many of them to move toward zero, producing a soft pruning effect during optimization.
