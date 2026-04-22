@@ -1,0 +1,25 @@
+model:
+  hidden_sizes: [1024, 512, 256]
+
+training:
+  epochs: 50
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  seed: 42
+
+lambda_values:
+  low: 1.0e-5
+  medium: 1.0e-4
+  high: 1.0e-3
+
+pruning:
+  threshold: 0.01
+
+data:
+  dir: "./data"
+  num_workers: 4
+
+output:
+  dir: "./results"
+  save_plots: true
